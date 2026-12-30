@@ -1,5 +1,7 @@
 # Fuerza en casa: app de registro
 
+Dirección: https://leirecheng.github.io/fuerza-en-casa/
+
 App web instalable (PWA) para registrar las sesiones del plan de fuerza. Sin dependencias ni compilación: basta con servir esta carpeta por HTTPS.
 
 ## Archivos
