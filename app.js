@@ -191,7 +191,7 @@ async function vistaSesion(id) {
       });
       extra[ejId] = { dolor: mias.some(s => s.dolor), nota: (mias.find(s => s.notaTecnica) || {}).notaTecnica || '' };
     }
-    estado = { sesion, ejercicios, filas, sugs, extra, terminando: false };
+    estado = { sesion, ejercicios, filas, sugs, extra, terminando: false, abiertos: new Set() };
   }
   pintarSesion();
 }
@@ -226,6 +226,12 @@ function pintarSesion() {
           <div class="suave">${filas[ejId].length} × ${ex.min}-${ex.max} ${unidad(ex)}${ex.porLado ? ' por lado' : ''} · ${hechas}/${filas[ejId].length} hechas</div></div></div>
         <p class="sug ${sug.tipo}">${esc(sug.texto)}</p>
         ${ex.alt ? `<p class="suave peque">${esc(ex.alt)}</p>` : ''}
+        ${COMO[ejId] ? `<details class="como" data-como="${ejId}" ${estado.abiertos.has(ejId) ? 'open' : ''}>
+          <summary>Cómo se hace</summary>
+          ${figuraSVG(ejId)}
+          <p class="leyenda">${COMO[ejId].ini ? '<span class="l-ini"></span> posición inicial <span class="l-fin"></span> posición final' : '<span class="l-fin"></span> postura que hay que mantener'}</p>
+          <ol class="pasos">${COMO[ejId].pasos.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+        </details>` : ''}
         ${filasHtml}
         <div class="ej-pie">
           <button class="enlace" data-mas="${ejId}">+ Añadir serie</button>
@@ -559,6 +565,12 @@ $app.addEventListener('change', async e => {
   if (d.dolor) { estado.extra[d.dolor].dolor = e.target.checked; return actualizarExtra(d.dolor); }
   if (d.nota) { estado.extra[d.nota].nota = e.target.value; return actualizarExtra(d.nota); }
 });
+
+$app.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!estado || !d.dataset || !d.dataset.como) return;
+  if (d.open) estado.abiertos.add(d.dataset.como); else estado.abiertos.delete(d.dataset.como);
+}, true);
 
 // ---------- arranque ----------
 (async function iniciar() {

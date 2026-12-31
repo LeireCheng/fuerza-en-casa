@@ -96,3 +96,29 @@ td small { color: var(--suave); }
 .aviso { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 11; background: var(--texto); color: var(--fondo);
   padding: 10px 16px; border-radius: 10px; font-size: 15px; max-width: 90vw; text-align: center; }
 [hidden] { display: none !important; }
+
+.como { margin: 8px 0; border: 1px solid var(--borde); border-radius: 10px; padding: 0 10px; }
+.como summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--pri); cursor: pointer; }
+.figura { display: block; width: 100%; max-width: 340px; margin: 0 auto; height: auto; }
+.figura .suelo { stroke: var(--borde); stroke-width: 1.5; }
+.figura g { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.figura .f-ini { stroke: var(--suave); stroke-opacity: .55; stroke-width: 2.5; }
+.figura .f-fin { stroke: var(--pri); stroke-width: 3; }
+.figura g circle { fill: currentColor; fill-opacity: .15; }
+.figura .f-ini circle { fill: var(--suave); }
+.figura .f-fin circle { fill: var(--pri); }
+.figura .f-ini .pesa { fill: var(--suave); fill-opacity: .55; stroke: none; }
+.figura .f-fin .pesa { fill: var(--pri); stroke: none; }
+.figura .prop { fill: none; stroke: var(--suave); stroke-width: 1.5; }
+.figura .prop.fino { stroke: var(--borde); }
+.figura .prop.grueso { stroke-width: 3; stroke-linecap: round; }
+.figura .goma-ini { fill: none; stroke: var(--suave); stroke-opacity: .55; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.figura .goma-fin { fill: none; stroke: var(--pri); stroke-width: 1.5; }
+.figura .rueda-ini { fill: none; stroke: var(--suave); stroke-opacity: .55; stroke-width: 2; }
+.figura .rueda-fin { fill: none; stroke: var(--pri); stroke-width: 2; }
+.leyenda { font-size: 13px; color: var(--suave); text-align: center; }
+.leyenda span { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin: 0 4px 0 10px; border-radius: 2px; }
+.l-ini { background: var(--suave); opacity: .55; }
+.l-fin { background: var(--pri); }
+.pasos { margin: 6px 0 10px; padding-left: 22px; font-size: 15px; }
+.pasos li { margin: 4px 0; }

@@ -1,7 +1,7 @@
 // Service worker: guarda la app en caché para que funcione sin conexión.
 // Al cambiar cualquier archivo, sube el número de versión.
-const CACHE = 'fuerza-v1';
-const ARCHIVOS = ['./', 'index.html', 'styles.css', 'data.js', 'db.js', 'app.js', 'manifest.webmanifest',
+const CACHE = 'fuerza-v2';
+const ARCHIVOS = ['./', 'index.html', 'styles.css', 'data.js', 'figuras.js', 'db.js', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
